@@ -112,7 +112,19 @@ summary:hover{text-decoration:underline;text-underline-offset:3px}
 .contact .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:48px 64px}
 .contact p{color:#dbe9e7;max-width:44ch}
 .contact p+p{margin-top:12px}
-.contact .btns{margin-top:28px}
+.contact .btns{display:grid;max-width:340px;margin-top:28px;text-align:center}
+.mail{border:0;padding:0}
+.mail summary{display:block;list-style:none;color:var(--ink)}
+.mail summary::-webkit-details-marker{display:none}
+.mail summary:hover{text-decoration:none}
+.mail summary::after{content:"";display:inline-block;width:8px;height:8px;margin:0 0 3px 12px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.mail[open] summary::after{margin-bottom:-2px;transform:rotate(225deg)}
+.mail ul{margin-top:8px;border-radius:8px;background:#fff;overflow:hidden;text-align:left}
+.mail li+li{border-top:1px solid var(--line)}
+.mail li a{display:block;padding:12px 18px;color:var(--teal);line-height:1.45;text-decoration:none}
+.mail li a:hover{background:#fff6dc}
+.mail li a:focus-visible{outline-offset:-3px}
+.mail b{display:block;color:var(--ink)}
 .reach a{color:#fff}
 .reach>div{display:grid;grid-template-columns:184px 1fr;gap:4px 16px;align-items:center;padding:14px 0;border-top:1px solid #2f5d5b}
 .reach dt{color:#b9d0ce}
@@ -385,11 +397,17 @@ summary:hover{text-decoration:underline;text-underline-offset:3px}
 <footer id="contact" class="contact dark">
   <div class="wrap band">
     <div>
-      <h2>Looking for a working student?</h2>
-      <p>I would be happy to hear about your team and how I can help. Send me an email or give me a call.</p>
-      <p>You can write or speak to me in English, German or Turkish.</p>
+      <h2>Contact me about a working student position</h2>
+      <p>I am seeking a working student position in artificial intelligence or full-stack engineering. I am available from January 2027 for 20 hours per week and have no notice period.</p>
+      <p>Please contact me by email or phone. I can communicate in English, German and Turkish.</p>
       <div class="btns">
-        <a class="btn" href="mailto:bariskaplan2000@gmail.com?subject=Working%20student%20position">Write me an email</a>
+        <details class="mail">
+          <summary class="btn">Send me an email</summary>
+          <ul>
+            <li><a href="mailto:bariskaplan2000@gmail.com?subject=Working%20student%20position"><b>Personal email</b>bariskaplan2000@gmail.com</a></li>
+            <li><a href="mailto:bkaplan18@ku.edu.tr?subject=Working%20student%20position"><b>Koç University email</b>bkaplan18@ku.edu.tr</a></li>
+          </ul>
+        </details>
         <a class="btn alt" href="https://www.linkedin.com/in/baris-kaplan-896652175/">Connect on LinkedIn</a>
       </div>
     </div>
@@ -439,6 +457,10 @@ document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()
     getSelection().selectAllChildren(b.previousElementSibling);
   }
 }));
+// Close the email choice with Escape or a click outside it
+const mail=document.querySelector(".mail");
+document.addEventListener("click",e=>{if(!mail.contains(e.target))mail.open=false});
+mail.addEventListener("keydown",e=>{if(e.key==="Escape"){mail.open=false;mail.firstElementChild.focus()}});
 // Highlight the current section in the navigation
 const links=[...document.querySelectorAll("nav a")];
 const spy=new IntersectionObserver(es=>es.forEach(e=>{
