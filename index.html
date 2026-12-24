@@ -126,6 +126,7 @@ summary:hover{text-decoration:underline;text-underline-offset:3px}
 .mail li a:focus-visible{outline-offset:-3px}
 .mail b{display:block;color:var(--ink)}
 .reach a{color:#fff}
+.tel{white-space:nowrap}
 .reach>div{display:grid;grid-template-columns:184px 1fr;gap:4px 16px;align-items:center;padding:14px 0;border-top:1px solid #2f5d5b}
 .reach dt{color:#b9d0ce}
 .reach dd{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px;font-weight:600;overflow-wrap:anywhere}
@@ -414,7 +415,7 @@ summary:hover{text-decoration:underline;text-underline-offset:3px}
     <dl class="reach">
       <div><dt>Personal email</dt><dd><a href="mailto:bariskaplan2000@gmail.com">bariskaplan2000@gmail.com</a><button class="copy" type="button" data-copy="bariskaplan2000@gmail.com" aria-label="Copy personal email address">Copy</button></dd></div>
       <div><dt>Koç University email</dt><dd><a href="mailto:bkaplan18@ku.edu.tr">bkaplan18@ku.edu.tr</a><button class="copy" type="button" data-copy="bkaplan18@ku.edu.tr" aria-label="Copy Koç University email address">Copy</button></dd></div>
-      <div><dt>Phone</dt><dd><a href="tel:+4915224635430">+49 1522 4635430</a><button class="copy" type="button" data-copy="+49 1522 4635430" aria-label="Copy phone number">Copy</button></dd></div>
+      <div><dt>Phone</dt><dd><a class="tel" href="tel:+4915224635430">+49 1522 4635 430</a><button class="copy" type="button" data-copy="+49 1522 4635 430" aria-label="Copy phone number">Copy</button></dd></div>
       <div><dt>LinkedIn profile</dt><dd><a href="https://www.linkedin.com/in/baris-kaplan-896652175/">LinkedIn</a><button class="copy" type="button" data-copy="https://www.linkedin.com/in/baris-kaplan-896652175/" aria-label="Copy LinkedIn profile link">Copy</button></dd></div>
       <div><dt>Location</dt><dd>Hamburg - Harburg (21073) | Germany</dd></div>
       <div><dt>Other profiles</dt><dd class="links">
@@ -446,8 +447,9 @@ picks.forEach(b=>b.addEventListener("click",()=>{
   let n=0;light(0);
   timer=setInterval(()=>{light(++n);if(n===3)clearInterval(timer)},650);
 }));
-// Copy exactly what is shown, as plain text and as a clickable link
+// Copy exactly what is shown. Emails and links stay clickable, the phone number is plain text
 async function copyExact(text,href){
+  if(href.startsWith("tel:"))return navigator.clipboard.writeText(text);
   try{
     const part=(type,value)=>new Blob([value],{type});
     await navigator.clipboard.write([new ClipboardItem({
