@@ -130,7 +130,7 @@ summary:hover{text-decoration:underline;text-underline-offset:3px}
 .reach dt{color:#b9d0ce}
 .reach dd{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px;font-weight:600;overflow-wrap:anywhere}
 .reach .links{justify-content:flex-start;flex-wrap:wrap;gap:4px 18px}
-.copy{flex:none;min-width:80px;font:inherit;font-size:var(--small);padding:6px 14px;border-radius:8px;border:1px solid #7ea4a1;background:none;color:#fff;cursor:pointer}
+.copy{flex:none;user-select:none;-webkit-user-select:none;min-width:80px;font:inherit;font-size:var(--small);padding:6px 14px;border-radius:8px;border:1px solid #7ea4a1;background:none;color:#fff;cursor:pointer}
 .copy:hover{border-color:#fff}
 .copy.done{background:var(--sun);border-color:var(--sun);color:var(--ink)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -414,7 +414,7 @@ summary:hover{text-decoration:underline;text-underline-offset:3px}
     <dl class="reach">
       <div><dt>Personal email</dt><dd><a href="mailto:bariskaplan2000@gmail.com">bariskaplan2000@gmail.com</a><button class="copy" type="button" data-copy="bariskaplan2000@gmail.com" aria-label="Copy personal email address">Copy</button></dd></div>
       <div><dt>Koç University email</dt><dd><a href="mailto:bkaplan18@ku.edu.tr">bkaplan18@ku.edu.tr</a><button class="copy" type="button" data-copy="bkaplan18@ku.edu.tr" aria-label="Copy Koç University email address">Copy</button></dd></div>
-      <div><dt>Phone</dt><dd><a href="tel:+4915224635430">+49 1522 4635 430</a><button class="copy" type="button" data-copy="+49 1522 4635430" aria-label="Copy phone number">Copy</button></dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:+4915224635430">+49 1522 4635430</a><button class="copy" type="button" data-copy="+49 1522 4635430" aria-label="Copy phone number">Copy</button></dd></div>
       <div><dt>LinkedIn profile</dt><dd><a href="https://www.linkedin.com/in/baris-kaplan-896652175/">LinkedIn</a><button class="copy" type="button" data-copy="https://www.linkedin.com/in/baris-kaplan-896652175/" aria-label="Copy LinkedIn profile link">Copy</button></dd></div>
       <div><dt>Location</dt><dd>Hamburg - Harburg (21073) | Germany</dd></div>
       <div><dt>Other profiles</dt><dd class="links">
@@ -446,15 +446,26 @@ picks.forEach(b=>b.addEventListener("click",()=>{
   let n=0;light(0);
   timer=setInterval(()=>{light(++n);if(n===3)clearInterval(timer)},650);
 }));
-// Copy an email address or the phone number
-document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()=>{
-  const status=document.getElementById("copied");
+// Copy exactly what is shown, as plain text and as a clickable link
+async function copyExact(text,href){
   try{
-    await navigator.clipboard.writeText(b.dataset.copy);
+    const part=(type,value)=>new Blob([value],{type});
+    await navigator.clipboard.write([new ClipboardItem({
+      "text/plain":part("text/plain",text),
+      "text/html":part("text/html",`<a href="${href}">${text}</a>`)
+    })]);
+  }catch{
+    await navigator.clipboard.writeText(text);
+  }
+}
+document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()=>{
+  const status=document.getElementById("copied"),link=b.previousElementSibling;
+  try{
+    await copyExact(b.dataset.copy,link.href);
     b.textContent="Copied";b.classList.add("done");status.textContent=b.dataset.copy+" copied";
     setTimeout(()=>{b.textContent="Copy";b.classList.remove("done");status.textContent=""},2000);
   }catch{
-    getSelection().selectAllChildren(b.previousElementSibling);
+    getSelection().selectAllChildren(link);
   }
 }));
 // Close the email choice with Escape or a click outside it
