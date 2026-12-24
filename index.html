@@ -109,14 +109,19 @@ summary:hover{text-decoration:underline;text-underline-offset:3px}
 .posts li{display:flex;justify-content:space-between;gap:4px 24px;flex-wrap:wrap}
 
 /* Contact */
-.contact .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:48px 64px}
+.contact .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:48px 64px}
 .contact p{color:#dbe9e7;max-width:44ch}
-.contact a{color:#fff}
-.contact .btn{margin-top:28px}
-.reach>div{display:grid;grid-template-columns:150px 1fr;gap:0 16px;padding:14px 0;border-top:1px solid #2f5d5b}
+.contact p+p{margin-top:12px}
+.contact .btns{margin-top:28px}
+.reach a{color:#fff}
+.reach>div{display:grid;grid-template-columns:184px 1fr;gap:4px 16px;align-items:center;padding:14px 0;border-top:1px solid #2f5d5b}
 .reach dt{color:#b9d0ce}
-.reach dd{font-weight:600;overflow-wrap:anywhere}
-.reach .links{display:flex;flex-wrap:wrap;gap:4px 18px}
+.reach dd{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px;font-weight:600;overflow-wrap:anywhere}
+.reach .links{justify-content:flex-start;flex-wrap:wrap;gap:4px 18px}
+.copy{flex:none;min-width:80px;font:inherit;font-size:var(--small);padding:6px 14px;border-radius:8px;border:1px solid #7ea4a1;background:none;color:#fff;cursor:pointer}
+.copy:hover{border-color:#fff}
+.copy.done{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 @media(max-width:860px){
   html{scroll-padding-top:104px}
@@ -136,7 +141,7 @@ summary:hover{text-decoration:underline;text-underline-offset:3px}
 }
 @media(max-width:480px){.reach>div{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-@media print{header,.btns,.pick,#copy{display:none}.band{padding:20px 0}}
+@media print{header,.btns,.pick,.copy{display:none}.band{padding:20px 0}}
 </style>
 </head>
 <body id="home">
@@ -179,7 +184,7 @@ summary:hover{text-decoration:underline;text-underline-offset:3px}
   <dl class="wrap facts">
     <div><dt>Looking for</dt><dd>Working student role in AI or full-stack engineering</dd></div>
     <div><dt>Available</dt><dd>From January 2027, 20 hours a week, no notice period</dd></div>
-    <div><dt>Studying</dt><dd>M.Sc. Data Science (currently 3rd semester)</dd></div>
+    <div><dt>Studying</dt><dd>M.Sc. Data Science (currently in the 3rd semester)</dd></div>
     <div><dt>Languages</dt><dd>English C1, German B2, Turkish native</dd></div>
   </dl>
 </div>
@@ -206,7 +211,7 @@ summary:hover{text-decoration:underline;text-underline-offset:3px}
         <p>People ask one assistant, and it decides which AI model should answer. I co-developed it at Huawei.</p>
         <p>Career questions go to one model. Résumé requests go to another, which first looks up suitable templates.</p>
         <p class="note">Dify, n8n, DeepSeek-R1, GLM-4, Ollama, RAG, Huawei Cloud ModelArts</p>
-        <p><a href="https://medium.com/huawei-developers/modelarts-deployed-ollama-deepseek-dify-ai-agent-forcareer-coach-resume-optimizer-ai-agent-4595a05798ad">Read the project article by Barış Kaplan, Hakan Aktaş, and Sefa Bilicier</a></p>
+        <p><a href="https://medium.com/huawei-developers/modelarts-deployed-ollama-deepseek-dify-ai-agent-forcareer-coach-resume-optimizer-ai-agent-4595a05798ad">Read the project article by Sefa Bilicier</a></p>
       </div>
       <div class="demo">
         <p id="demoLabel">Try it: pick a request and follow its route</p>
@@ -380,23 +385,27 @@ summary:hover{text-decoration:underline;text-underline-offset:3px}
 <footer id="contact" class="contact dark">
   <div class="wrap band">
     <div>
-      <h2>Let's talk</h2>
-      <p>Do you have a working student role in AI or full-stack engineering? Write or call me in English, German or Turkish.</p>
-      <button class="btn" id="copy" type="button">Copy email address</button>
+      <h2>Looking for a working student?</h2>
+      <p>I would be happy to hear about your team and how I can help. Send me an email or give me a call.</p>
+      <p>You can write or speak to me in English, German or Turkish.</p>
+      <div class="btns">
+        <a class="btn" href="mailto:bariskaplan2000@gmail.com?subject=Working%20student%20position">Write me an email</a>
+        <a class="btn alt" href="https://www.linkedin.com/in/baris-kaplan-896652175/">Connect on LinkedIn</a>
+      </div>
     </div>
     <dl class="reach">
-      <div><dt>Email</dt><dd><a href="mailto:bariskaplan2000@gmail.com">bariskaplan2000@gmail.com</a></dd></div>
-      <div><dt>Koç email</dt><dd><a href="mailto:bkaplan18@ku.edu.tr">bkaplan18@ku.edu.tr</a></dd></div>
-      <div><dt>Phone</dt><dd><a href="tel:+4915224635430">+49 1522 4635430</a></dd></div>
+      <div><dt>Personal email</dt><dd><a href="mailto:bariskaplan2000@gmail.com">bariskaplan2000@gmail.com</a><button class="copy" type="button" data-copy="bariskaplan2000@gmail.com" aria-label="Copy personal email address">Copy</button></dd></div>
+      <div><dt>Koç University email</dt><dd><a href="mailto:bkaplan18@ku.edu.tr">bkaplan18@ku.edu.tr</a><button class="copy" type="button" data-copy="bkaplan18@ku.edu.tr" aria-label="Copy Koç University email address">Copy</button></dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:+4915224635430">+49 1522 4635430</a><button class="copy" type="button" data-copy="+49 1522 4635430" aria-label="Copy phone number">Copy</button></dd></div>
       <div><dt>Location</dt><dd>Hamburg - Harburg (21073) | Germany</dd></div>
-      <div><dt>Profiles</dt><dd class="links">
-        <a href="https://www.linkedin.com/in/baris-kaplan-896652175/">LinkedIn</a>
+      <div><dt>More about my work</dt><dd class="links">
         <a href="https://github.com/Baris000-eng">GitHub</a>
         <a href="https://medium.com/@bkaplan18">Medium</a>
         <a href="https://leetcode.com/Baris000-eng/">LeetCode</a>
         <a href="https://www.hackerrank.com/bkaplan18">HackerRank</a>
       </dd></div>
     </dl>
+    <span class="sr" id="copied" role="status"></span>
   </div>
 </footer>
 
@@ -418,13 +427,17 @@ picks.forEach(b=>b.addEventListener("click",()=>{
   let n=0;light(0);
   timer=setInterval(()=>{light(++n);if(n===3)clearInterval(timer)},650);
 }));
-// Copy the email address
-const copy=document.getElementById("copy");
-copy.addEventListener("click",async()=>{
-  try{await navigator.clipboard.writeText("bariskaplan2000@gmail.com");copy.textContent="Email address copied"}
-  catch{location.href="mailto:bariskaplan2000@gmail.com"}
-  setTimeout(()=>copy.textContent="Copy email address",2500);
-});
+// Copy an email address or the phone number
+document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()=>{
+  const status=document.getElementById("copied");
+  try{
+    await navigator.clipboard.writeText(b.dataset.copy);
+    b.textContent="Copied";b.classList.add("done");status.textContent=b.dataset.copy+" copied";
+    setTimeout(()=>{b.textContent="Copy";b.classList.remove("done");status.textContent=""},2000);
+  }catch{
+    getSelection().selectAllChildren(b.previousElementSibling);
+  }
+}));
 // Highlight the current section in the navigation
 const links=[...document.querySelectorAll("nav a")];
 const spy=new IntersectionObserver(es=>es.forEach(e=>{
